@@ -4,5 +4,5 @@ layout: false
 eleventyExcludeFromCollections: true
 ---
 {% for dis in redirect.item %}
-{{dis.from}}    {{dis.to}}
+{{dis.from | safe}}    {{dis.to | safe}}
 {% endfor %}

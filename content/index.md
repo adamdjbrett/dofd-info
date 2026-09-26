@@ -5,6 +5,10 @@ description: "The Doctrines of Christian Discovery (DoCD) originate with 15th ce
 image: "/images/doctrineofdiscovery.webp"
 text: "The Doctrine of Discovery project is administered by the Indigenous Values Initiative"
 link_list:
+ - name: "Steven T. Newcomb: Book Review of Making All the World America (Web Article)"
+   url: https://doctrineofdiscovery.org/review/9781512829297/
+ - name: "Steven T. Newcomb: Book Review of Making All the World America (PDF)"
+   url: https://doi.org/10.17613/a7tgr-5wq48
  - name: "How & Why White Supremacy Persists A conversation between Philip P. Arnold, Natalie Avalos, Teresa Smallwood, Emilie Townes, & Corey D.B Walker"
    url: https://podcast.doctrineofdiscovery.org/season6/episode-09/
  - name: "Challenging the Justifications of Domination Through Religion: “We Were Planting Corn and They Were Planting Crosses”"
