@@ -1,6 +1,6 @@
 export default {
 	title: "Doctrine of Discovery Project",
-	url: "https://dofd.info",
+	url: "https://www.dofd.info",
 	favicon: "/img/favicon.ico",
 	language: "en",
 	locale: "en_US",

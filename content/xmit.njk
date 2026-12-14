@@ -1,0 +1,12 @@
+---
+permalink: /xmit.toml
+layout: false
+eleventyExcludeFromCollections: true
+---
+404 = "404.html"
+{% for link in redirect.item %}
+[[redirects]]
+from = "^{{ link.from | safe }}?$"
+to = {{ link.to | dump | safe }}
+permanent = true
+{% endfor %}
