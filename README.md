@@ -1,3 +1,4 @@
+[![Deploy to xmit](https://github.com/adamdjbrett/dofd-info/actions/workflows/xmit-deploy.yml/badge.svg)](https://github.com/adamdjbrett/dofd-info/actions/workflows/xmit-deploy.yml)
 # Adam Lists Links
 
 Developer : [Adam Dj Brett](https://adamdjbrett.com)
