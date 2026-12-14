@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Check the live site without uploading
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -14,7 +19,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.verify_only
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -24,13 +29,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm test
       - name: Build production site
         env:
           URL: ${{ env.SITE_URL }}
@@ -48,39 +53,30 @@ jobs:
         env:
           XMIT_KEY: ${{ secrets.XMIT_KEY }}
         run: |
-          if [[ -z "$XMIT_TEAM" ]]; then
-            echo "::notice::Build only. Set XMIT_TEAM and XMIT_KEY to enable deployment."
-            exit 0
-          fi
           [[ "$XMIT_TEAM" =~ ^[0-9]+$ ]] || { echo "::error::Invalid XMIT_TEAM"; exit 1; }
           test -n "$XMIT_KEY" || { echo "::error::Missing XMIT_KEY secret"; exit 1; }
           target="${SITE_URL#https://}@$XMIT_TEAM"
           for attempt in 1 2 3; do
             if timeout --kill-after=10s 8m npx --yes @xmit.co/xmit@0.5.2-0 "$target" _site; then
-              echo "Deployed $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+              echo "Uploaded $SITE_URL to xmit. Public HTTPS is checked separately." >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             if (( attempt < 3 )); then sleep $((attempt * 15)); fi
           done
           echo "::error::Deployment failed after three attempts"
           exit 1
-      - name: Verify www before enabling the apex redirect
-        if: env.XMIT_TEAM != ''
-        run: |
-          for attempt in {1..12}; do
-            if code=$(curl -sS -o "$RUNNER_TEMP/home.html" --max-time 15 -w '%{http_code}' "$SITE_URL/") &&
-              [[ "$code" == 200 ]] && grep -Fq "$SITE_URL" "$RUNNER_TEMP/home.html"; then
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "::error::Could not verify $SITE_URL. Apex unchanged."
-          exit 1
-      - name: Publish only a redirect on dofd.info
-        if: env.XMIT_TEAM != ''
-        env:
-          XMIT_KEY: ${{ secrets.XMIT_KEY }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/redirect-site"
-          printf '[[redirects]]\nfrom = "^/(.*)$"\nto = "%s/$1"\npermanent = true\n' "$SITE_URL" > "$RUNNER_TEMP/redirect-site/xmit.toml"
-          timeout --kill-after=10s 4m npx --yes @xmit.co/xmit@0.5.2-0 "dofd.info@$XMIT_TEAM" "$RUNNER_TEMP/redirect-site"
+
+  verify:
+    name: Check public HTTPS and redirects
+    needs: deploy
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      (needs.deploy.result == 'success' || inputs.verify_only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Both domains map to one xmit upload. Cloudflare owns the apex redirect.
+      - run: bash .github/check-live.sh
