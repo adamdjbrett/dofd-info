@@ -1,4 +1,4 @@
-[![Deploy to xmit](https://github.com/adamdjbrett/dofd-info/actions/workflows/xmit-deploy.yml/badge.svg)](https://github.com/adamdjbrett/dofd-info/actions/workflows/xmit-deploy.yml)
+[![Deploy to xmit](https://github.com/adamdjbrett/dofd-info/actions/workflows/xmit-deploy.yml/badge.svg?branch=main)](https://github.com/adamdjbrett/dofd-info/actions/workflows/xmit-deploy.yml)
 # Adam Lists Links
 
 Developer : [Adam Dj Brett](https://adamdjbrett.com)
@@ -62,3 +62,5 @@ prerelease, so test future upgrades before deploying.
 Images are copied unchanged from `content/images` and `public`. Supply optimized
 WebP images yourself; builds do not download or convert images and require no
 native image libraries. The archived `oldbackup` site is not part of this build.
+
+Thanks to [xmit.co](https://xmit.co) for hosting.
