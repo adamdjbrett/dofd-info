@@ -3,7 +3,7 @@ set -euo pipefail
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-site=https://www.dofd.info
+site=https://dofd.info
 
 check_url() {
   local url=$1 expected=$2 actual status
@@ -24,9 +24,9 @@ check_url() {
 }
 
 verify() {
-  check_url 'https://dofd.info/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  check_url 'https://www.dofd.info/about/' "301 $site/about/" || return 1
   check_url "$site/" '200 ' || return 1
-  grep -Fq '<link rel="canonical" href="https://www.dofd.info/">' "$work/body" || {
+  grep -Fq '<link rel="canonical" href="https://dofd.info/">' "$work/body" || {
     echo "Unexpected homepage canonical URL"
     return 1
   }
