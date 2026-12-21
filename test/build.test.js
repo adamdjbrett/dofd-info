@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import yaml from "js-yaml";
-import validate from "../_data/eleventyDataSchema.js";
+import validate from "../src/_data/eleventyDataSchema.js";
 import filters from "../_config/filters.js";
 
 const read = path => readFileSync(path, "utf8");
@@ -38,13 +38,13 @@ test("production output preserves routes, links, images, feed and path prefixes"
       assert.ok(home.includes(`href="${prefix}css/main.css"`));
       assert.doesNotMatch(home, /<picture|srcset=/);
       assert.ok(home.includes('width="770" height="190"'));
-      const frontmatter = yaml.load(read("content/index.md").split("---")[1]);
+      const frontmatter = yaml.load(read("src/index.md").split("---")[1]);
       for (const link of frontmatter.link_list) {
         assert.ok(home.includes(link.url.replaceAll("&", "&amp;")) || home.includes(link.url), link.url);
       }
-      assert.deepEqual(readFileSync(join(output, "images/doctrineofdiscovery.webp")), readFileSync("content/images/doctrineofdiscovery.webp"));
+      assert.deepEqual(readFileSync(join(output, "images/doctrineofdiscovery.webp")), readFileSync("src/images/doctrineofdiscovery.webp"));
       const redirects = read(join(output, "_redirects"));
-      for (const { from, to } of yaml.load(read("_data/redirect.yaml")).item) {
+      for (const { from, to } of yaml.load(read("src/_data/redirect.yaml")).item) {
         assert.ok(redirects.includes(`${from}    ${to}`), from);
       }
       assert.match(read(join(output, "sitemap.xml")), /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
