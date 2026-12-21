@@ -15,13 +15,13 @@ Desktop Test
 
 ### First Setup
 
-Open `_data/metadata.js`
+Open `src/_data/metadata.js`
 
-the metadata files is for socialcard, meta tags, and SEO. open `_data/metadata.js` and insert title description and others for SEO.
+the metadata files is for socialcard, meta tags, and SEO. open `src/_data/metadata.js` and insert title description and others for SEO.
 
 ### Configuration Navbar and Footer
 
-To setup your navbar menu and icon on footer , you can open `_data/config.yaml`
+To setup your navbar menu and icon on footer , you can open `src/_data/config.yaml`
 
 Use fontawesome icon - https://fontawesome.com/search
 
@@ -31,11 +31,11 @@ example: `fa-solid fa-envelope`
 
 ### Link Lists
 
-To update link list , open `content/index.md`
+To update link list , open `src/index.md`
 
 ### Content Image
 
-if you want to add image in to your content article , you can upload your image or media file in to `content/images`
+if you want to add image in to your content article , you can upload your image or media file in to `src/images`
 
 and insert image in to your post or frontmatter, example :
 
@@ -59,7 +59,7 @@ Eleventy is pinned to `4.0.0-alpha.10`; commit `package-lock.json` with dependen
 changes so local and deployment installs use the same versions. This is a
 prerelease, so test future upgrades before deploying.
 
-Images are copied unchanged from `content/images` and `public`. Supply optimized
+Images are copied unchanged from `src/images` and `public`. Supply optimized
 WebP images yourself; builds do not download or convert images and require no
 native image libraries. The archived `oldbackup` site is not part of this build.
 

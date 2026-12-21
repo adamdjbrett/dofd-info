@@ -17,9 +17,9 @@ export default async function(eleventyConfig) {
 	eleventyConfig
 		.addPassthroughCopy({
 			"./public/": "/",
-			"./content/images": "/images"
+			"./src/images": "/images"
 		})
-		.addPassthroughCopy("./content/feed/pretty-atom-feed.xsl");
+		.addPassthroughCopy("./src/feed/pretty-atom-feed.xsl");
 
 	eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
 
@@ -74,9 +74,9 @@ export const config = {
 
 	// These are all optional:
 	dir: {
-		input: "content",          // default: "."
-		includes: "../_includes",  // default: "_includes" (`input` relative)
-		data: "../_data",          // default: "_data" (`input` relative)
+		input: "src",          // default: "."
+		 // default: "_includes" (`input` relative)
+		 // default: "_data" (`input` relative)
 		output: "_site"
 	},
 

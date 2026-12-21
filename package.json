@@ -7,12 +7,12 @@
     "build": "eleventy",
     "build-nocolor": "cross-env NODE_DISABLE_COLORS=1 eleventy",
     "build-ghpages": "eleventy --pathprefix=/adamdjbrett/",
-    "start": "eleventy --serve --quiet",
+    "start": "npm run dev",
     "start-ghpages": "eleventy --pathprefix=/adamdjbrett/ --serve --quiet",
     "debug": "cross-env DEBUG=Eleventy* eleventy",
     "debugstart": "cross-env DEBUG=Eleventy* eleventy --serve --quiet",
     "benchmark": "cross-env DEBUG=Eleventy:*Benchmark* eleventy",
-    "dev": "eleventy --serve --quiet",
+    "dev": "eleventy --quiet --serve --port=8080",
     "test": "node --test"
   },
   "repository": {
